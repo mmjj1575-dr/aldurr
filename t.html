@@ -78,14 +78,14 @@ addEventListener('appinstalled',function(){APP=true;inst()});
 addEventListener('hashchange',function(){location.reload()});
 function hrs(m){return (m/60)+' ساعة'}
 
-var DF={app:'عدد الحلقات',acad:'أكاديمية الدر المنثور',hi:'أهلًا',color:'#0C4127',lv:''},SET=DF,LOGO='logo.png';
+var ADM=/\/m\.html$/.test(location.pathname),DF={app:'عدد الحلقات',adm:'إشراف الحلقات',acad:'أكاديمية الدر المنثور',hi:'أهلًا',color:'#0C4127',lv:''},SET=DF,LOGO='logo.png';
 function mix(c,p){return '#'+[1,3,5].map(function(i){var v=parseInt(c.substr(i,2),16);return ('0'+Math.round(255-(255-v)*p).toString(16)).slice(-2)}).join('')}
 function paint(el,c){el.style.setProperty('--g',c);el.style.setProperty('--g2',mix(c,.86));el.style.setProperty('--t1',mix(c,.09));el.style.setProperty('--t2',mix(c,.16));el.style.setProperty('--t3',mix(c,.2));el.style.setProperty('--bg',mix(c,.045));el.style.setProperty('--t4',mix(c,.35))}
-function brand(s){SET=s;paint(document.documentElement,s.color);document.querySelector('meta[name=theme-color]').content=s.color;document.querySelectorAll('.b-app').forEach(function(e){e.textContent=s.app});document.querySelectorAll('.b-acad').forEach(function(e){e.textContent=s.acad});document.title=s.app;document.querySelectorAll('.b-logo').forEach(function(e){if(e.getAttribute('src')!==LOGO)e.src=LOGO});if(window.onbrand)onbrand()}
+function brand(s){SET=s;var nm=(ADM?s.adm:s.app)||(ADM?DF.adm:DF.app);paint(document.documentElement,s.color);document.querySelector('meta[name=theme-color]').content=s.color;document.querySelectorAll('.b-app').forEach(function(e){e.textContent=nm});document.querySelectorAll('.b-acad').forEach(function(e){e.textContent=s.acad});document.title=nm;document.querySelectorAll('.b-logo').forEach(function(e){if(e.getAttribute('src')!==LOGO)e.src=LOGO});if(window.onbrand)onbrand()}
 function saveB(){try{localStorage.setItem('brand',JSON.stringify({s:SET,l:LOGO}))}catch(e){}}
 function useSet(s){if(!s)return;if(s.lv===SET.lv){var ch=JSON.stringify(s)!==JSON.stringify(SET);brand(s);if(ch)saveB();return}
   if(!s.lv){LOGO='logo.png';brand(s);saveB();return}
-  brand({app:s.app,acad:s.acad,hi:s.hi,color:s.color,lv:SET.lv});call('getLogo',[],function(r){if(r.ok&&r.logo){LOGO=r.logo;s.lv=r.lv;brand(s);saveB()}},function(){})}
+  brand({app:s.app,adm:s.adm,acad:s.acad,hi:s.hi,color:s.color,lv:SET.lv});call('getLogo',[],function(r){if(r.ok&&r.logo){LOGO=r.logo;s.lv=r.lv;brand(s);saveB()}},function(){})}
 try{var BC=JSON.parse(localStorage.getItem('brand')||'null');if(BC&&BC.s&&BC.l){LOGO=BC.l;SET=BC.s}}catch(e){}
 
 var K=key('t'),D=null,cur=null,sid='',busy=false,loaded=Date.now();

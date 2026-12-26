@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>عدد الحلقات - المشرف</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0C4127"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="عدد الحلقات"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>إشراف الحلقات</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0C4127"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="إشراف الحلقات"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <script>if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.write('<link rel="manifest" href="m.json">')</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
 <style>:root{--g:#0C4127;--g2:#1B6B45;--t1:#EAF2EC;--t2:#DCEDE2;--t3:#D5E3DA;--bg:#F3F6F3;--t4:#A9C2B3}
@@ -57,7 +57,7 @@ a.p{display:inline-flex;align-items:center;justify-content:center;text-decoratio
 .dl{width:100%;max-width:520px;max-height:92%;overflow:auto;background:#fff;border-radius:16px;padding:20px 22px 24px;display:flex;flex-direction:column;gap:14px;margin:auto}
 @media(max-width:640px){.nw{order:-1}header{padding:12px 16px}main{padding:18px 14px 90px}th,td{padding:4px 10px}.card{padding:16px 14px}.stk thead{display:none}.stk tr{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #E3E9E4;padding:6px 0}.stk th,.stk td{height:auto;border:0}.stk th{flex:1 0 100%}}
 </style></head><body>
-<div id="in" hidden></div><header><div style="display:flex;align-items:center;gap:14px"><img class="b-logo" src="logo.png" alt="اللوجو" width="60" height="60"><div><h1 class="k b-app" style="font-size:21px">عدد الحلقات</h1><div style="font-size:16px;color:var(--t3)">صفحة المشرف</div></div></div>
+<div id="in" hidden></div><header><div style="display:flex;align-items:center;gap:14px"><img class="b-logo" src="logo.png" alt="اللوجو" width="60" height="60"><div><h1 class="k b-app" style="font-size:21px">إشراف الحلقات</h1><div style="font-size:16px;color:var(--t3)">صفحة المشرف</div></div></div>
 <nav><button type="button" data-tab="r">التقرير</button><button type="button" data-tab="p">المعلمين والطلاب</button><button type="button" data-tab="s">الإعدادات</button></nav></header>
 <main id="m"><div class="mut" style="font-size:20px">بنجيب البيانات...</div></main>
 <div id="ov" class="ov" style="justify-content:center;padding:14px" hidden></div><div id="toast" role="status" hidden></div>
@@ -87,14 +87,14 @@ addEventListener('appinstalled',function(){APP=true;inst()});
 addEventListener('hashchange',function(){location.reload()});
 function hrs(m){return (m/60)+' ساعة'}
 
-var DF={app:'عدد الحلقات',acad:'أكاديمية الدر المنثور',hi:'أهلًا',color:'#0C4127',lv:''},SET=DF,LOGO='logo.png';
+var ADM=/\/m\.html$/.test(location.pathname),DF={app:'عدد الحلقات',adm:'إشراف الحلقات',acad:'أكاديمية الدر المنثور',hi:'أهلًا',color:'#0C4127',lv:''},SET=DF,LOGO='logo.png';
 function mix(c,p){return '#'+[1,3,5].map(function(i){var v=parseInt(c.substr(i,2),16);return ('0'+Math.round(255-(255-v)*p).toString(16)).slice(-2)}).join('')}
 function paint(el,c){el.style.setProperty('--g',c);el.style.setProperty('--g2',mix(c,.86));el.style.setProperty('--t1',mix(c,.09));el.style.setProperty('--t2',mix(c,.16));el.style.setProperty('--t3',mix(c,.2));el.style.setProperty('--bg',mix(c,.045));el.style.setProperty('--t4',mix(c,.35))}
-function brand(s){SET=s;paint(document.documentElement,s.color);document.querySelector('meta[name=theme-color]').content=s.color;document.querySelectorAll('.b-app').forEach(function(e){e.textContent=s.app});document.querySelectorAll('.b-acad').forEach(function(e){e.textContent=s.acad});document.title=s.app;document.querySelectorAll('.b-logo').forEach(function(e){if(e.getAttribute('src')!==LOGO)e.src=LOGO});if(window.onbrand)onbrand()}
+function brand(s){SET=s;var nm=(ADM?s.adm:s.app)||(ADM?DF.adm:DF.app);paint(document.documentElement,s.color);document.querySelector('meta[name=theme-color]').content=s.color;document.querySelectorAll('.b-app').forEach(function(e){e.textContent=nm});document.querySelectorAll('.b-acad').forEach(function(e){e.textContent=s.acad});document.title=nm;document.querySelectorAll('.b-logo').forEach(function(e){if(e.getAttribute('src')!==LOGO)e.src=LOGO});if(window.onbrand)onbrand()}
 function saveB(){try{localStorage.setItem('brand',JSON.stringify({s:SET,l:LOGO}))}catch(e){}}
 function useSet(s){if(!s)return;if(s.lv===SET.lv){var ch=JSON.stringify(s)!==JSON.stringify(SET);brand(s);if(ch)saveB();return}
   if(!s.lv){LOGO='logo.png';brand(s);saveB();return}
-  brand({app:s.app,acad:s.acad,hi:s.hi,color:s.color,lv:SET.lv});call('getLogo',[],function(r){if(r.ok&&r.logo){LOGO=r.logo;s.lv=r.lv;brand(s);saveB()}},function(){})}
+  brand({app:s.app,adm:s.adm,acad:s.acad,hi:s.hi,color:s.color,lv:SET.lv});call('getLogo',[],function(r){if(r.ok&&r.logo){LOGO=r.logo;s.lv=r.lv;brand(s);saveB()}},function(){})}
 try{var BC=JSON.parse(localStorage.getItem('brand')||'null');if(BC&&BC.s&&BC.l){LOGO=BC.l;SET=BC.s}}catch(e){}
 
 var K=key('m'),D=null,tab='r',per='m',from='',to='',sel='',stu='',all=false,ft='',busy=false,tt=0,seq=0;
@@ -154,9 +154,9 @@ function people(){
 }
 var S=null,COL=['#0C4127','#0F4C5C','#1D3557','#3B2A5A','#6B1E2E','#5A3A1B','#2B2B2B'];
 function settings(){
-  if(!S)S={app:SET.app,acad:SET.acad,hi:SET.hi,color:SET.color,logo:''};
+  if(!S)S={app:SET.app,adm:SET.adm,acad:SET.acad,hi:SET.hi,color:SET.color,logo:''};
   function f(k,l,n){return '<label style="display:flex;flex-direction:column;gap:4px;font-weight:700">'+l+'<input class="f" data-s="'+k+'" maxlength="'+n+'" value="'+esc(S[k])+'" style="font-weight:400"></label>'}
-  return '<div class="cols"><section class="card" style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px"><h2 class="k" style="font-size:20px">شكل التطبيق</h2>'+f('app','اسم التطبيق',30)+f('acad','اسم الأكاديمية',50)+f('hi','جملة الترحيب',30)+
+  return '<div class="cols"><section class="card" style="flex:1 1 420px;display:flex;flex-direction:column;gap:16px"><h2 class="k" style="font-size:20px">شكل التطبيق</h2>'+f('adm','اسم تطبيقك إنت (المشرف)',30)+f('app','اسم تطبيق المعلّم',30)+f('acad','اسم الأكاديمية',50)+f('hi','جملة الترحيب',30)+
   '<div><b>اللوجو</b><div class="row" style="margin-top:6px"><label class="q" style="display:inline-flex;align-items:center;cursor:pointer">اختار صورة<input type="file" id="lf" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label><button type="button" class="l" data-x="lg0">اللوجو الأصلي</button></div><div id="le" class="err" style="font-size:16px"></div></div>'+
   '<div><b>اللون الأساسي</b><div class="row" style="margin-top:6px">'+COL.map(function(c){return '<button type="button" class="sw" data-col="'+c+'" aria-label="لون '+c+'" style="background:'+c+'"></button>'}).join('')+'<label class="row" style="gap:6px">لون تاني <input type="color" data-s="color" value="'+S.color+'" style="width:52px;height:44px;padding:2px;border:1px solid #8FA598;border-radius:8px;background:#fff"></label></div><div id="ce" class="err" style="font-size:16px"></div></div>'+
   '<div class="row"><button type="button" class="p" data-x="sset" style="flex:1">احفظ</button><button type="button" class="q" data-x="cset">إلغاء</button></div><button type="button" class="l" data-x="dset" style="align-self:flex-start">رجّع الشكل الأصلي</button><div class="mut" style="font-size:16px">أيقونة الموبايل واسمها مش بيتغيّروا من هنا.</div></section>'+
@@ -206,7 +206,7 @@ document.addEventListener('click',function(e){
   else if(d.col){S.color=d.col;var ci=document.querySelector('input[type=color]');ci.value=d.col;look()}
   else if(d.x==='lg0'){S.logo='default';look()}
   else if(d.x==='cset'){S=null;draw();toast('رجعنا للشكل المحفوظ.')}
-  else if(d.x==='dset'){S={app:DF.app,acad:DF.acad,hi:DF.hi,color:DF.color,logo:'default'};draw();toast('ده الشكل الأصلي. دوس "احفظ" عشان يتطبّق.')}
+  else if(d.x==='dset'){S={app:DF.app,adm:DF.adm,acad:DF.acad,hi:DF.hi,color:DF.color,logo:'default'};draw();toast('ده الشكل الأصلي. دوس "احفظ" عشان يتطبّق.')}
   else if(d.x==='sset'){if(!dark(S.color))return look();act('saveSettings',S,function(){S=null})}
 });
 document.addEventListener('change',function(e){var d=e.target.dataset;if(d.x==='ft'){ft=e.target.value;draw()}else if(d.mv)act('moveStudent',{id:d.mv,t:e.target.value});else if(d.c&&e.target.value){if(d.c==='from')from=e.target.value;else to=e.target.value;load()}});
